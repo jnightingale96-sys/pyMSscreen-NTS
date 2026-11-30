@@ -1,0 +1,35 @@
+﻿Targeted PFAS,,,,,Interfering Compound,,,,,,,
+Compound,DTXSID,Precursor m/z,MS/MS Transition with Interference,MS/MS Transition without Interference,Compound,DTXSID/Other Identifier,Precursor m/z,Standard Available?,Diagnostic MS/MS Transition (primary),Diagnostic MS/MS Transition (secondary),Detected in Matrix*,Citation(s)
+PFBA,DTXSID4059916,212.9792,213 > 169,,3-oxo-dodecanoic acid,,213.1496,no,213 > 59,,placental tissue; air conditioning condensate,"Bangma, J., et al. (2021). DOI: 10.1021/acs.estlett.1c00901"
+PFPeA,DTXSID6062599,262.976,263 > 219,,unknown compound,,,no,,,mobile phase solvents,N/A
+PFPeA,DTXSID6062599,262.976,263 > 219,,13C1-isotope of unknown compound,,262.1087,no,262 > 114,,chocolate,"Genualdi, S., et al. (2021). DOI: 10.1007/s00216-021-03610-2"
+PFPeA,DTXSID6062599,262.976,263 > 219,,unsaturated fatty acid with ω-oxidation ,,263.1288,no,263 > 175,263 > 121,oyster tissue; mussel tissue,"Bangma, J., et al. (2023). DOI: 10.1016/j.chemosphere.2022.137722"
+PFHxS,DTXSID7040150,398.9366,399 > 80,,endogenous steriod sulfates,,,no,399 > 97,399 > 339,human serum,"Benskin, J., et al. (2007). DOI: 10.1021/ac070802d; Chan, E., et al. (2009). DOI: 10.1002/rcm.4012"
+PFHxS,DTXSID7040150,398.9366,399 > 99,,endogenous steriod sulfates,,,no,399 > 97,399 > 339,human serum,"Benskin, J., et al. (2007). DOI: 10.1021/ac070802d; Chan, E., et al. (2009). DOI: 10.1002/rcm.4012"
+PFOS,DTXSID3031864,498.9302,499 > 80,499 > 99,taurodesoxycholic acid (TDCA),DTXSID00873418,498.2895,yes,499 > 124,499 > 107,biological tissue; egg,"Benskin, J., et al. (2007). DOI: 10.1021/ac070802d"
+PFOS,DTXSID3031864,498.9302,499 > 80,499 > 99,taurochenodesoxycholic acid (TCDCA),516-35-8,,,,,,https://www.sgsaxys.com/2019/11/15/bile-acids-and-other-interferences-in-pfas-analysis/
+PFOS,DTXSID3031864,498.9302,499 > 80,499 > 99,tauroursodeoxycholic acid (TUDCA),14605-22-2,,,,,,https://www.sgsaxys.com/2019/11/15/bile-acids-and-other-interferences-in-pfas-analysis/
+7:3 FTCA,DTXSID90382620,440.9979,441 > 337; 441 > 317,,Not known,,441.2263,no,,,freshwater fish muscle tissue,"Pickard, H.M., et al. (2022) DOI: 10.1021/acs.est.2c03734"
+NMeFHpSAA,DTXSID80103308,519.9705,"520 > 119, 169, 219, 269",520 > 462,13C2-PFUdA [M-13CO2-H],DTXSID30102809,519.9704,yes,520 > 170,"520 > 120, 220, 270",House dust; water,"N/A (M2PFCAs C10-C12 appear in Wellington IS mix MPFAC-MXA, and can be recognized by the presence of CnF2n+1 fragments with a single 13C replacing a 12C)"
+NMeFOSAA,DTXSID10624392,569.9673,"570 > 119, 169, 219, 269",570 > 512,13C2-PFDoA [M-13CO2-H],DTXSID00102808,569.9672,yes,570 > 170,"570 > 120, 220, 270",House dust; water,"N/A (M2PFCAs C10-C12 appear in Wellington IS mix MPFAC-MXA, and can be recognized by the presence of CnF2n+1 fragments with a single 13C replacing a 12C)"
+NMeFHxSAA,DTXSID30102663,469.9737,"420 > 119, 169, 219, 269",420 > 412,13C2-PFDA [M-13CO2-H],DTXSID20894100,469.9736,yes,420 > 170,"420 > 120, 220, 270",House dust; water,"N/A (M2PFCAs C10-C12 appear in Wellington IS mix MPFAC-MXA, and can be recognized by the presence of CnF2n+1 fragments with a single 13C replacing a 12C)"
+N-EtFOSE,DTXSID6027426,630,630 > 58.9,,unknown compound,,,,,,Deer muscle,"Experimentally observed, contact PFAS@nist.gov for more information"
+PFHxA,DTXSID20892484,313,313 > 268.9,313 > 119,unknown compound,,,,,,Trout liver,"Experimentally observed, contact PFAS@nist.gov for more information"
+PFO4DA,DTXSID90723993,376.9527,377 > 85,377>151,DHA Metabolites,,377.2333,no,377 > 153,377 > 193,aquatic animal; mammal meat,"Yuyan, Ji, et al. (2025). DOI: 10.1021/acs.estlett.4c01029"
+TFA,DTXSID9041578,112.985,112.9 > 69.1,,cis-acetylacrylic acid,,113.0245,no,112.9 > 71.0,,fish - carp muscle,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFPrA,DTXSID8059970,162.9824,163.0 > 119.0,,coumaric acid,CAS:7400-08-0,163.0402,yes,,,human serum,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFPrA,DTXSID8059970,162.9824,163.0 > 119.0,,phenylbutyric acid,CAS:1821-12-1,163.0765,yes,163.0 > 91.1,,wastewater treatment plant effluent,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFPrA,DTXSID8059970,162.9824,163.0 > 119.0,,unknown compound,,163.0878,no,163.0 > 148.1,,wastewater treatment plant effluent,Pan et al. (2025). DOI: 10.1021/acs.est.4c12935
+PFBA,DTXSID4059916,212.9796,212.9 > 168.8,,unknown compound,,213.1134,no,163.0 > 151.1,,soil collected near a chemical plant ,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFBA,DTXSID4059916,212.9796,212.9 > 168.8,,hydroxydeca-dienedioic acid,,213.0771,no,212.9 > 125.1,,river water,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFBA,DTXSID4059916,212.9796,212.9 > 168.8,,hydroxy-oxoundecenoic acid,,213.1132,no,212.9 > 151.1,,river water; fish - carp muscle; soil collected near a chemical plant; human serum,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFBA,DTXSID4059916,212.9796,212.9 > 168.8,,hydroxy-dodecenoic acid,,213.15,no,212.9 > 71.1,,wastewater treatment plant influent ,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFPeA,DTXCID9037612,262.9763,262.9 > 218.9,,iodosalicylic acid,CAS:119-30-2; 16870-28-3; 89677-81-6,262.9212,yes,262.9 > 126.9,,human serum,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFPeA,DTXCID9037612,262.9763,262.9 > 218.9,,(+)-abscisic acid,CAS:21293-29-8,263.129,yes,262.9 > 151.1,262.9 > 204.1,wastewater treatment plant influent ,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFPeA,DTXCID9037612,262.9763,262.9 > 218.9,,γ-carboxyethyl hydroxychroman,CAS:178167-75-4,263.1292,yes,262.9 > 149.1,,river water; fish - carp muscle; wastewater treatment plant influent; wastewater treatment plant effluent; human serum,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+PFPeA,DTXCID9037612,262.9763,262.9 > 218.9,,C15H20O4,,263.1293,no,262.9 > 147.1,262.9 > 205.1,wastewater treatment plant effluent ,Pan et al. (2025). DOI: 10.1021/acs.est.4c12934
+NEtFOSE,DTXSID6027426,630,630 > 59,,heterodimer of two species with exact mass 301.2173 and 327.2325,,629.4575,,,,Mytilus trossulus; Oncorhynchus nerka (fillet),"Experimentally observed, contact PFAS@nist.gov for more information"
+NEtFOSE,DTXSID6027426,630,630 > 59,,sodiated dimer of a species with exact mass 303.2307,,629.4554,,,,chicken breast,"Experimentally observed, contact PFAS@nist.gov for more information"
+PFBS,DTXSID5030030,298.9,298.9 > 80,298.9 > 99,predicted formula: C15H24O4S,,299.1317,,,,"Groundwater, Mytilus trossulus; Oncorhynchus nerka (fillet), chicken breast","Experimentally observed, contact PFAS@nist.gov for more information"
+4:2 FTS,DTXSID30891564,326.9743,327 > 307 and 327 > 81,,"Multiple species: Corchorifatty acid F/18:2+3O fatty acids, complex polar lipids that may fragment to give m/z 327",,327.2177,yes (for corchorifatty acid F),327 > 171 ,327 > 209; 327 > 211,"corn snaplage, fiddleheads, hay","C.M. Fisher, B. Ng, et al. (doi.org/10.1021/acs.jafc.5c12943)"
+,,,,,,,,,,,*Interferences detected in a specific matrix does not mean the compound cannot be detected in other matrices.,

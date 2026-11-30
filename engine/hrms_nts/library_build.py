@@ -25,7 +25,11 @@ def sources(db_dir, inhouse_msp=None):
     """(name, path) of the source files that exist, and the names of those that do not."""
     S = [("MassBank_2026.03", os.path.join(db_dir, "massbank", "MassBank_NISTformat.msp"))]
     S += [("msdial:" + n, os.path.join(db_dir, "msdial", n + ".msp")) for n in MSDIAL_ORDER]
-    S.append(("MoNA_LCMSMS_20241014", os.path.join(db_dir, "mona", "MoNA-export-LC-MS-MS_Spectra-20241014-0.005.mb")))
+    # free NIST high-resolution MS/MS sets, converted by tools/convert_nist_open.py (NIST licence; see DATA_SOURCES.md)
+    S += [("NIST_DIMSpec_PFAS", os.path.join(db_dir, "nist_open", "NIST_DIMSpec_PFAS.msp")),
+          ("NIST_DIMSpec_PA", os.path.join(db_dir, "nist_open", "NIST_DIMSpec_PA.msp")),
+          ("NIST_plasticizers", os.path.join(db_dir, "nist_open", "NIST_plasticizers.msp"))]
+    S.append(("MoNA_LCMSMS_20241014",os.path.join(db_dir, "mona", "MoNA-export-LC-MS-MS_Spectra-20241014-0.005.mb")))
     S.append(("GNPS_pesticides_pos", os.path.join(db_dir, "gnps", "GNPS-COLLECTIONS-PESTICIDES-POSITIVE.msp")))
     S.append(("GNPS_pesticides_neg", os.path.join(db_dir, "gnps", "GNPS-COLLECTIONS-PESTICIDES-NEGATIVE.msp")))
     S.append(("GNPS_ALL_NO_PROPAGATED", os.path.join(db_dir, "gnps", "ALL_GNPS_NO_PROPOGATED.msp")))

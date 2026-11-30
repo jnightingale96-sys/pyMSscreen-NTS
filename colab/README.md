@@ -43,9 +43,10 @@ Box 0 downloads them from Zenodo record [10.5281/zenodo.24573798](https://doi.or
 | Purpose | Databases |
 |---|---|
 | Candidates (Level 4/3) | NORMAN SusDat · PubChemLite for Exposomics (2026-09, with predicted CCS) · all 137 NORMAN Suspect List Exchange collections |
-| MS/MS spectra (Level 2a) | GNPS · MassBank (2026.03) · MoNA · MS-DIAL public libraries incl. lipids (970k spectra, 75k structures) |
+| MS/MS spectra (Level 2a) | GNPS · MassBank (2026.03) · MoNA · MS-DIAL public libraries incl. lipids · free NIST sets (PFAS, pyrrolizidine alkaloids, plasticisers) (970k spectra, 75k structures) |
 | In-silico product ions (Level 2b) | built-in fragmenter (decoy-corrected) · MetFrag with offline MassBank/GNPS/MoNA spectra |
 | Retention time | NORMAN RTI · METLIN SMRT global model (80k compounds) transferred to your method with the internal standards / standards as anchors |
+| PFAS interferences | NIST PFAS Interferents List (bundled): known false-positive ions at PFAS m/z, with ppm distance |
 | Origin labels | NORMAN SLE list membership · literature parent → TP pairs (7,898) · COCONUT · LOTUS · NP Atlas · LIPID MAPS · ChEBI roles |
 | Physico-chemical properties | US EPA CompTox Dashboard (live batch search) |
 

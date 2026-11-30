@@ -339,7 +339,8 @@ class Project:
         ok_lv = LEVEL_ORDER[:LEVEL_ORDER.index(min_level) + 1]
         I = Q["identifications"]
         I = I[I.level.isin(ok_lv) & I.smiles.notna() & (I.smiles.astype(str) != "")].copy()
-        I["area"] = I["int_area"].fillna(I.get("area")) if "int_area" in I.columns else I.get("area")
+        if "int_area" in I.columns:                       # QA re-integration first, feature area as fallback (if any)
+            I["area"] = I["int_area"].fillna(I["area"]) if "area" in I.columns else I["int_area"]
         I = I.rename(columns={"rt_apex": "rt"})
         allc = pd.concat([rf[["name", "smiles"]], I[["name", "smiles"]]]).drop_duplicates("name")
         if physchem is None and os.path.exists(os.path.join(self.out_dir, "comptox_properties.csv")):

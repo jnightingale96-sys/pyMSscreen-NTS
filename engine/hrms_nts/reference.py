@@ -12,6 +12,7 @@ natural / endogenous compounds and to recognise known transformation products. L
 from __future__ import annotations
 import logging
 import os
+import numpy as np
 import pandas as pd
 
 log = logging.getLogger("hrms_nts")
@@ -49,7 +50,7 @@ def annotate(df: pd.DataFrame, cfg, ik1_col="ik1", inchikey_col="inchikey") -> p
     idx, tp = load(cfg)
     out = df.copy()
     if idx is None or out.empty:
-        return out
+        return pfas_interferents(out)
     if ik1_col in out.columns:
         k = out[ik1_col].astype(str).str[:14]
     elif inchikey_col in out.columns:
@@ -68,6 +69,50 @@ def annotate(df: pd.DataFrame, cfg, ik1_col="ik1", inchikey_col="inchikey") -> p
     out["n_norman_lists"] = out["n_norman_lists"].fillna(0).astype(int)
     out["lotus_n_organisms"] = out["lotus_n_organisms"].fillna(0).astype(int)
     out["origin_hint"] = [_hint(r) for _, r in out.iterrows()]
+    return pfas_interferents(out)
+
+
+# NIST PFAS Interferents List v9 (doi:10.18434/mds2-3040; NIST licence, public domain in the US), bundled with the engine.
+PFAS_INTERFERENTS = os.path.join(os.path.dirname(__file__), "resources", "pfas_interferents_nist_v9.csv")
+
+
+def load_pfas_interferents(path=PFAS_INTERFERENTS) -> pd.DataFrame:
+    """One row per (PFAS, interferent): pfas, pfas_mz, interferent, interferent_mz (may be NaN), matrix, citation.
+    PFAS whose precursor is given only at nominal mass (e.g. 630.0000) are left out: they cannot be matched at HRMS accuracy."""
+    if not os.path.exists(path):
+        return pd.DataFrame()
+    t = pd.read_csv(path, header=1, encoding="utf-8-sig")
+    t = t.iloc[:, [0, 2, 5, 7, 11, 12]]
+    t.columns = ["pfas", "pfas_mz", "interferent", "interferent_mz", "matrix", "citation"]
+    t["pfas_mz"] = pd.to_numeric(t["pfas_mz"], errors="coerce")
+    t["interferent_mz"] = pd.to_numeric(t["interferent_mz"], errors="coerce")
+    t = t[t.pfas_mz.notna() & t.pfas.notna()]
+    return t[(t.pfas_mz * 1000).round() % 1000 != 0].reset_index(drop=True)
+
+
+def pfas_interferents(df: pd.DataFrame, ppm=10.0, mz_cols=("mz", "mz_apex", "precursor_mz")) -> pd.DataFrame:
+    """Adds 'pfas_interferents': for a feature within <ppm> of a PFAS precursor m/z in the NIST interferents list, the known
+    interfering ions and their distance from the PFAS m/z. Interferents more than ~10 ppm away are resolved at HRMS
+    accuracy; closer ones (e.g. in-source fragments of 13C-labelled internal standards) are not and need RT / MS/MS."""
+    out = df
+    col = next((c for c in mz_cols if c in out.columns), None)
+    if col is None or out.empty:
+        return out
+    t = load_pfas_interferents()
+    if t.empty:
+        return out
+    notes = []
+    for mz in pd.to_numeric(out[col], errors="coerce"):
+        if not np.isfinite(mz):
+            notes.append(""); continue
+        hit = t[(t.pfas_mz - mz).abs() / t.pfas_mz * 1e6 <= ppm]
+        parts = []
+        for r in hit.itertuples():
+            d = f"{int(round((r.interferent_mz - r.pfas_mz) / r.pfas_mz * 1e6)):+d} ppm" if np.isfinite(r.interferent_mz) else "m/z not given"
+            parts.append(f"{r.pfas}: {r.interferent} ({d}; {r.matrix if isinstance(r.matrix, str) else 'matrix n/a'})")
+        notes.append("; ".join(dict.fromkeys(parts)))
+    out = out.copy()
+    out["pfas_interferents"] = notes
     return out
 
 
